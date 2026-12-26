@@ -1,0 +1,9 @@
+,count
+Total rows,9994
+Missing values,0
+Duplicate records,0
+Invalid dates,0
+Quantity <= 0,0
+Sales <= 0,0
+Discount outside 0-1,0
+Loss-making rows,1871
