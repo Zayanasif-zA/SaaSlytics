@@ -13,7 +13,23 @@ SaaS companies record thousands of sales transactions across products, countries
 - Automated data profiling report
 
 ## Planned
-- Product sales forecasting (Linear Regression) - in progress
+- 🤖 Machine Learning Model (Sales Forecasting)
+
+The Machine Learning pipeline for monthly product sales forecasting is complete and saved for backend integration.
+Key Steps Implemented:
+• Data Aggregation: Grouped raw transactional records into clean monthly totals per product using pivot tables (fill_value=0 for zero-sale months).
+• Feature Engineering: Created lag features (last_month, two_months_ago), a 3-month rolling average (avg_3_months), and one-hot encoded product and month_number without data leakage.
+• Time-Based Split: Split data chronologically into 462 training records (< 2023-01) and 168 testing records (>= 2023-01).
+• Model & Export: Trained a LinearRegression model using scikit-learn and exported the serialized artifact along with feature columns to backend/model.joblib.
+
+Metric	Baseline	Linear Regression Model	Improvement
+MAE
+	2,702	2,123	-21.4% (Lower Error)
+RMSE
+	4,372	3,242	-25.8% (Lower Error)
+R² Score
+	0.10	0.51	+0.41 (5x Better Fit)
+
 - FastAPI backend
 - React dashboard
 - RAG assistant
