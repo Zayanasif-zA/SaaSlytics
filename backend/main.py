@@ -1,13 +1,22 @@
 from pathlib import Path
-
+import os
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="SaaSlytics API")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+origins = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:5173"
+).split(",")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 ROOT = Path(__file__).parent
 df = pd.read_csv(ROOT.parent / "data" / "saas_sales_clean.csv")
 saved = joblib.load(ROOT / "model.joblib")
