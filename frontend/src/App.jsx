@@ -35,6 +35,36 @@ function Bars({ data, x }) {
   );
 }
 
+function Assistant() {
+  const [question, setQuestion] = useState("");
+  const [reply, setReply] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  async function send(e) {
+    e.preventDefault();
+    setBusy(true);
+    try {
+      const r = await fetch(`${API}/ask?question=${encodeURIComponent(question)}`);
+      if (!r.ok) throw new Error();
+      setReply(await r.json());
+    } catch {
+      setReply({ answer: "Assistant is unavailable. Check the backend terminal.", sources: [] });
+    }
+    setBusy(false);
+  }
+
+  return (
+    <>
+      <h2>Assistant</h2>
+      <form onSubmit={send}>
+        <input size="60" value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="What is profit margin?" />
+        <button disabled={busy || !question}>{busy ? "Thinking..." : "Ask"}</button>
+      </form>
+      {reply && <p>{reply.answer}<br /><small>Sources: {reply.sources.join(", ")}</small></p>}
+    </>
+  );
+}
+
 export default function App() {
   const [start, setStart] = useState("2020-01");
   const [end, setEnd] = useState("2023-12");
@@ -91,6 +121,8 @@ export default function App() {
         {products?.map((p) => <option key={p.product}>{p.product}</option>)}
       </select>
       {pred && <p>Estimated sales for {pred.month}: <b>${pred.predicted_sales?.toLocaleString()}</b> (an estimate, not a guarantee)</p>}
+
+      <Assistant />
     </div>
   );
 }
